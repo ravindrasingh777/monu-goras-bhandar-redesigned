@@ -10,7 +10,7 @@ const reasons = [
 
 export default function WhyChooseUs() {
   return (
-    <section id="why-us" className="scroll-mt-20 py-20">
+    <section id="why-us" className="scroll-mt-20 py-12 md:py-20">
       <Container className="grid gap-14 lg:grid-cols-12">
         <div className="max-w-xl space-y-5 lg:col-span-5">
           <h2 className="font-display text-4xl font-semibold text-balance sm:text-5xl">Why choose us</h2>

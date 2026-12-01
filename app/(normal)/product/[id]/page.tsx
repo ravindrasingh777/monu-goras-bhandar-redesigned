@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import { cache, Suspense } from "react";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { categories, productReviewImages, productReviews, products } from "@/db/schema";
+import { categories, products } from "@/db/schema";
 import { ProductDetails } from "@/components/products/ProductDetails";
 import { getProductReviews } from "@/helper/review/action";
+import ProductDetailsSkeleton from "../ProductDetailsSkeleton";
 
 const font = Bricolage_Grotesque({ subsets: ["latin"] });
 
@@ -58,7 +59,7 @@ async function GetProductInfo({ params }: PageProps) {
 export default function ProductPage({ params }: PageProps) {
   return (
     <div>
-      <Suspense fallback={<p>Loading product details...</p>}>
+      <Suspense fallback={<ProductDetailsSkeleton />}>
         <GetProductInfo params={params} />
       </Suspense>
     </div>

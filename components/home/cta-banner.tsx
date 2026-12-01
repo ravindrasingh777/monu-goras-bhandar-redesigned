@@ -7,12 +7,12 @@ import Link from "next/link";
 
 export default function CtaBanner() {
   return (
-    <section className="py-20">
+    <section className="py-12 md:py-20">
       <Container>
         <div className="flex flex-col gap-8 rounded-[2.5rem] bg-accent p-8 text-accent-foreground sm:p-12 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-xl space-y-3">
-            <h2 className="font-display text-4xl font-semibold text-balance">Start your daily milk delivery</h2>
-            <p className="text-lg opacity-85">
+          <div className="max-w-xl space-y-4 md:space-y-3">
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-balance">Start your daily milk delivery</h2>
+            <p className="text-base md:text-lg opacity-85">
               Message us on WhatsApp to start daily delivery, or ask about bulk orders for sweet shops and events.
             </p>
           </div>

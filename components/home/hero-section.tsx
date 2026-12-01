@@ -16,15 +16,16 @@ const ticker = [
 export default function HeroSection() {
   return (
     <section className="overflow-hidden">
-      <Container className="grid items-center gap-14 py-8 md:py-16 lg:grid-cols-2 ">
+      <Container className="grid items-center gap-14 pt-8 md:py-16 lg:grid-cols-2 ">
         <div className="animate-fade-up space-y-8 motion-reduce:animate-none">
           <p className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-accent-foreground">
             <Milk className="size-4" /> Milk delivered within hours of milking
           </p>
-          <h1 className="font-display text-5xl leading-[1.05] font-semibold text-balance sm:text-6xl lg:text-7xl">
-            Fresh milk at your door, every morning.
+          <h1 className="font-display text-5xl leading-[1.05] md:font-semibold text-balance sm:text-6xl lg:text-7xl">
+            Fresh <span className="text-[#A1351B]">Milk</span> at your door,{" "}
+            <span className="text-[#A1351B]">every morning.</span>{" "}
           </h1>
-           <div className="relative md:hidden w-full h-[350px] md:h-[530px] overflow-hidden rounded-4xl">
+          <div className="relative md:hidden w-full h-[350px] md:h-[530px] overflow-hidden rounded-4xl">
             <Image
               src="/herosectionImage.png"
               alt="Fresh Goras milk and dairy products"
@@ -33,7 +34,7 @@ export default function HeroSection() {
               className="object-cover"
             />
           </div>
-          <div className="absolute md:hidden bottom-32 left-4 flex items-center gap-3 rounded-2xl bg-card p-4 shadow-xl">
+          <div className="absolute md:hidden bottom-44 left-3 md:bottom-32 md:left-4 flex items-center gap-3 rounded-2xl bg-card p-2 md:p-4 shadow-xl">
             <span className="grid size-11 place-items-center rounded-full bg-primary text-primary-foreground">
               <Truck className="size-5" />
             </span>

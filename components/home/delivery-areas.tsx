@@ -4,7 +4,7 @@ import { deliveryAreas } from "@/data/site";
 
 export default function DeliveryAreas() {
   return (
-    <section id="delivery" className="scroll-mt-20 bg-secondary py-20">
+    <section id="delivery" className="scroll-mt-20 bg-secondary py-12 md:py-20">
       <Container className="space-y-12">
         <div className="max-w-2xl space-y-3">
           <h2 className="font-display text-4xl font-semibold sm:text-5xl">Daily milk delivery in Jaipur</h2>

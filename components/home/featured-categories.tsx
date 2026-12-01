@@ -9,7 +9,7 @@ async function CategoryListing() {
   const categories = await getAllCategories();
   return (
     <>
-      <section className="pt-20">
+      <section className="pt-12 md:pt-20">
         <Container className="space-y-12">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-xl space-y-3">

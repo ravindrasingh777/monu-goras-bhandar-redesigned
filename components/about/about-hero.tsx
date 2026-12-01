@@ -14,7 +14,7 @@ export default function AboutHero() {
       <Container className="grid items-center gap-14 lg:grid-cols-2">
         <div className="animate-fade-up space-y-8 motion-reduce:animate-none">
           <div className="space-y-6">
-            <h1 className="font-display text-5xl font-semibold sm:text-6xl">
+            <h1 className="font-display text-4xl font-semibold sm:text-5xl">
               About us
             </h1>
             <p className="text-lg text-muted-foreground">

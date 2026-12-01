@@ -11,8 +11,8 @@ export default function ContactPage() {
     <section className="py-8 lg:py-16">
       <Container className="space-y-16">
         <div className="max-w-2xl animate-fade-up space-y-4 motion-reduce:animate-none">
-          <h1 className="font-display text-5xl font-semibold sm:text-6xl">Contact us</h1>
-          <p className="text-lg text-muted-foreground">
+          <h1 className="font-display text-4xl font-semibold sm:text-5xl">Contact us</h1>
+          <p className="text-base text-muted-foreground">
             Call us, message us on WhatsApp, or send an enquiry below.
           </p>
           <div className="block sm:hidden">

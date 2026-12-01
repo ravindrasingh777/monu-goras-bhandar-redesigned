@@ -399,6 +399,7 @@ export default function OrderReceived({ order }: Props) {
                       href={shipping.trackingUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      className="font-display"
                     >
                       Track Your Order
                       <ArrowRight className="ml-2 h-4 w-4" />

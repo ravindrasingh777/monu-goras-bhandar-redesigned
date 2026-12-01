@@ -46,7 +46,7 @@ export default function TrackOrderPage() {
           <PackageSearch className="h-7 w-7" />
         </div>
 
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+        <h1 className="text-2xl font-display font-bold tracking-tight sm:text-3xl">
           Track Your Order
         </h1>
 

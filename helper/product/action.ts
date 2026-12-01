@@ -88,7 +88,8 @@ export async function getAllWebProducts(bestSeller = false) {
         price: products.price,
         final_price: products.final_price,
         created_at: products.createdAt,
-        sku: products.sku
+        sku: products.sku,
+        is_active: products.is_active,
       })
       .from(products)
       .where(bestSeller ? eq(products.remarks, "Best Seller") : undefined)

@@ -9,7 +9,7 @@ async function ProductListing() {
   const bestSeller = true;
   const products = await getAllWebProducts(bestSeller);
   return (
-    <section className="py-20">
+    <section className="py-12 md:py-20">
       <Container className="space-y-12">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-xl space-y-3">
