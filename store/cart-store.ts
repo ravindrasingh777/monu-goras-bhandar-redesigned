@@ -11,6 +11,9 @@ export interface CartItem {
   bannerImage: string;
   quantity: number;
   weight:any;
+  length:any;
+  width:any;
+  height:any;
 }
 
 interface CartStore {

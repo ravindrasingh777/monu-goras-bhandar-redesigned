@@ -77,9 +77,6 @@ export default function CheckoutPage() {
           deliveryPincode: pin,
           weight: totalWeight,
           cod: false,
-          length: 20,
-          breadth: 15,
-          height: 10,
         }),
       });
 

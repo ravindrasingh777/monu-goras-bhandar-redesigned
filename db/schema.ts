@@ -320,6 +320,10 @@ export const shippingDetails = pgTable(
 
     deliveredAt: timestamp("delivered_at"),
 
+    labelUrl: text("label_url"),
+    manifestUrl: text("manifest_url"),
+    pickupScheduledAt: timestamp("pickup_scheduled_at"),
+
     createdAt: timestamp("created_at").defaultNow().notNull(),
 
     updatedAt: timestamp("updated_at").defaultNow().notNull(),

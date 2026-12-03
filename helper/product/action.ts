@@ -90,6 +90,9 @@ export async function getAllWebProducts(bestSeller = false) {
         created_at: products.createdAt,
         sku: products.sku,
         is_active: products.is_active,
+        length: products.length,
+        width: products.width,
+        height: products.height,
       })
       .from(products)
       .where(bestSeller ? eq(products.remarks, "Best Seller") : undefined)

@@ -1,13 +1,15 @@
 "use server";
+
 import { db } from "@/db";
 import {
   orderAddresses,
   orderItems,
   orders,
   paymentDetails,
+  products,
   shippingDetails,
 } from "@/db/schema";
-import { and, desc, eq, inArray } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 
 export const createOrder = async (data: any) => {
   return await db.transaction(async (tx) => {
@@ -256,7 +258,27 @@ export const getOrderByOrderId = async (orderId: string) => {
         .from(orderAddresses)
         .where(eq(orderAddresses.orderId, order.id)),
 
-      db.select().from(orderItems).where(eq(orderItems.orderId, order.id)),
+      db
+        .select({
+          id: orderItems.id,
+          orderId: orderItems.orderId,
+          productId: orderItems.productId,
+          productName: orderItems.productName,
+          productImage: orderItems.productImage,
+          sku: orderItems.sku,
+          quantity: orderItems.quantity,
+          unitPrice: orderItems.unitPrice,
+          totalPrice: orderItems.totalPrice,
+
+          // Product dimensions and weight
+          length: products.length,
+          width: products.width,
+          height: products.height,
+          weight: products.weight,
+        })
+        .from(orderItems)
+        .leftJoin(products, eq(orderItems.productId, products.id))
+        .where(eq(orderItems.orderId, order.id)),
 
       db
         .select()
@@ -355,5 +377,71 @@ export const getAllRecentPurchaseOrders = async () => {
   } catch (error) {
     console.error("Error fetching recent purchases:", error);
     throw error;
+  }
+};
+
+export const getAllOrders = async () => {
+  try {
+    const allOrders = await db
+      .select({
+        id: orders.id,
+        orderNumber: orders.orderNumber,
+        email: orders.email,
+        phone: orders.phone,
+        subtotal: orders.subtotal,
+        couponCode: orders.couponCode,
+        discountAmount: orders.discountAmount,
+        shippingFee: orders.shippingFee,
+        totalAmount: orders.totalAmount,
+        status: orders.status,
+        createdAt: orders.createdAt,
+        paymentStatus: paymentDetails.paymentStatus,
+        awbCode: shippingDetails.awbCode,
+        shiprocketOrderId: shippingDetails.shiprocketOrderId,
+      })
+      .from(orders)
+      .leftJoin(paymentDetails, eq(paymentDetails.orderId, orders.id))
+      .leftJoin(shippingDetails, eq(shippingDetails.orderId, orders.id))
+      .orderBy(desc(orders.createdAt));
+    return {
+      success: true,
+      message: "All orders fetched successfully.",
+      data: allOrders,
+    };
+  } catch (error) {
+    console.error("Error fetching all orders:", error);
+    throw error;
+  }
+};
+
+export const updateOrderStatus = async (data: any) => {
+  try {
+    const [updatedOrder, updatedPayment] = await Promise.all([
+      db
+        .update(orders)
+        .set({
+          status: data.orderStatus,
+        })
+        .where(eq(orders.id, data.orderId)),
+      db
+        .update(paymentDetails)
+        .set({
+          paymentStatus: data.paymentStatus,
+          paymentVerified: true,
+          verifiedAt: new Date(),
+        })
+        .where(eq(paymentDetails.orderId, data.orderId)),
+    ]);
+
+    return {
+      success: true,
+      message: "Order status updated successfully."
+    };
+  } catch (error) {
+    console.error("Error updating order status:", error);
+    return {
+      success: false,
+      message: "Failed to update order status.",
+    };
   }
 };

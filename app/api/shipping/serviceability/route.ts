@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
   try {
-    const { deliveryPincode, weight, cod, length, breadth, height } =
+    const { deliveryPincode, weight, cod } =
       await req.json();
 
     // Validate input
@@ -29,12 +29,24 @@ export async function POST(req: NextRequest) {
     const params = new URLSearchParams({
       pickup_postcode: pickupPincode,
       delivery_postcode: String(deliveryPincode),
-      weight: String(weight),
+      weight: weight,
       cod: cod ? "1" : "0",
-      length: String(length),
-      breadth: String(breadth),
-      height: String(height),
+      // length: String(length),
+      // breadth: String(breadth),
+      // height: String(height),
     });
+
+    // const courierResponse = await fetch(
+    //   `https://apiv2.shiprocket.in/v1/external/courier/serviceability/?${params}`,
+    //   {
+    //     method: "GET",
+    //     headers: {
+    //       Authorization: `Bearer ${token}`,
+    //       "Content-Type": "application/json",
+    //     },
+    //     cache: "no-store",
+    //   }
+    // );
 
     const courierResponse = await fetch(
       `https://apiv2.shiprocket.in/v1/external/courier/serviceability/?${params}`,

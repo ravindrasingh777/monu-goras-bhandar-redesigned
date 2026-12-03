@@ -27,9 +27,9 @@ interface Props {
   order: any;
 }
 
-const formatCurrency = (value: any) => `₹${Number(value ?? 0).toFixed(2)}`;
+export const formatCurrency = (value: any) => `₹${Number(value ?? 0).toFixed(2)}`;
 
-const formatDate = (value: any) => {
+export const formatDate = (value: any) => {
   if (!value) return "Not available";
 
   return new Intl.DateTimeFormat("en-IN", {
@@ -41,7 +41,7 @@ const formatDate = (value: any) => {
   }).format(new Date(value));
 };
 
-const getStatusColor = (status: string) => {
+export const getStatusColor = (status: string) => {
   switch (status?.toLowerCase()) {
     case "paid":
     case "delivered":
@@ -49,6 +49,7 @@ const getStatusColor = (status: string) => {
       return "bg-green-100 text-green-700 border-green-200";
 
     case "pending":
+      return "bg-yellow-100 text-yellow-700 border-yellow-200";
     case "processing":
       return "bg-yellow-100 text-yellow-700 border-yellow-200";
 
@@ -60,12 +61,15 @@ const getStatusColor = (status: string) => {
     case "out_for_delivery":
       return "bg-blue-100 text-blue-700 border-blue-200";
 
+      case "confirmed":
+      return "bg-blue-100 text-blue-700 border-blue-200";
+
     default:
       return "bg-gray-100 text-gray-700 border-gray-200";
   }
 };
 
-const AddressCard = ({ title, address }: { title: string; address: any }) => {
+export const AddressCard = ({ title, address }: { title: string; address: any }) => {
   if (!address) return null;
 
   return (

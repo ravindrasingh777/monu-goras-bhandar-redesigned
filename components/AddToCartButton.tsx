@@ -19,6 +19,9 @@ export default function AddToCartButton({ product }: any) {
       bannerImage: product.bannerImage,
       quantity: 1,
       weight: product.weight,
+      length: product.length,
+      width: product.width,
+      height: product.height,
     });
 
     toast.add({
