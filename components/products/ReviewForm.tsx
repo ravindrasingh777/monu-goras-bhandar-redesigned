@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Star, Upload, X, ImagePlus, MessageSquare, User } from "lucide-react";
+import { Star, X, ImagePlus, MessageSquare } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,8 +19,9 @@ export default function ReviewForm({ setOpen, productId }: any) {
   const [images, setImages] = useState<any>([]);
   const [hoverRating, setHoverRating] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [createReviewLoading, setCreateReviewLoading] = useState(false);
 
-  const router = useRouter()
+  const router = useRouter();
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -61,7 +62,7 @@ export default function ReviewForm({ setOpen, productId }: any) {
     }
 
     try {
-      setLoading(true)
+      setLoading(true);
       const uploadedUrls: any = [];
 
       for (const file of validFiles) {
@@ -100,7 +101,7 @@ export default function ReviewForm({ setOpen, productId }: any) {
       });
     } finally {
       e.target.value = "";
-      setLoading(false)
+      setLoading(false);
     }
   };
 
@@ -136,7 +137,7 @@ export default function ReviewForm({ setOpen, productId }: any) {
     }
 
     try {
-      setLoading(true);
+      setCreateReviewLoading(true);
       const reviewData = {
         name: name.trim(),
         rating,
@@ -164,7 +165,7 @@ export default function ReviewForm({ setOpen, productId }: any) {
         title: "Internal server error!",
       });
     } finally {
-      setLoading(false);
+      setCreateReviewLoading(false);
     }
 
     setName("");
@@ -173,7 +174,7 @@ export default function ReviewForm({ setOpen, productId }: any) {
     setImages([]);
     setHoverRating(0);
     setOpen(false);
-    router.refresh()
+    router.refresh();
   };
 
   return (
@@ -297,9 +298,7 @@ export default function ReviewForm({ setOpen, productId }: any) {
                   <p className="mt-1 text-xs text-muted-foreground">
                     PNG, JPG, WEBP (Maximum 5 images)
                   </p>
-                  {
-                    loading && <p>Uploading...</p>
-                  }
+                  {loading && <p>Uploading...</p>}
                 </div>
               </button>
             )}
@@ -345,10 +344,10 @@ export default function ReviewForm({ setOpen, productId }: any) {
             {/* Submit */}
             <Button
               type="submit"
-              disabled={loading}
+              disabled={createReviewLoading}
               className="h-11 w-full gap-2 rounded-xl text-sm font-semibold"
             >
-              {loading ? "Submitting.." : "Submit Review"}
+              {createReviewLoading ? "Submitting.." : "Submit Review"}
             </Button>
 
             <Button

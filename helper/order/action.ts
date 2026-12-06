@@ -9,7 +9,7 @@ import {
   products,
   shippingDetails,
 } from "@/db/schema";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, or } from "drizzle-orm";
 
 export const createOrder = async (data: any) => {
   return await db.transaction(async (tx) => {
@@ -228,6 +228,11 @@ export const updateOrderDetails = async (data: any) => {
 
 export const getOrderByOrderId = async (orderId: string) => {
   try {
+    const isUUID =
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+        orderId,
+      );
+
     if (!orderId) {
       return {
         success: false,
@@ -240,7 +245,11 @@ export const getOrderByOrderId = async (orderId: string) => {
     const [order] = await db
       .select()
       .from(orders)
-      .where(eq(orders.id, orderId))
+      .where(
+        isUUID
+          ? or(eq(orders.id, orderId), eq(orders.orderNumber, orderId))
+          : eq(orders.orderNumber, orderId),
+      )
       .limit(1);
 
     if (!order) {
@@ -435,7 +444,7 @@ export const updateOrderStatus = async (data: any) => {
 
     return {
       success: true,
-      message: "Order status updated successfully."
+      message: "Order status updated successfully.",
     };
   } catch (error) {
     console.error("Error updating order status:", error);

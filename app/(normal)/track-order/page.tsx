@@ -60,7 +60,7 @@ export default function TrackOrderPage() {
           type="text"
           value={orderId}
           onChange={(e) => setOrderId(e.target.value)}
-          placeholder="Enter your order ID"
+          placeholder="Enter your order ID or order Number"
           className="h-11 w-full rounded-lg border px-4 outline-none focus:ring-2 focus:ring-primary"
         />
 

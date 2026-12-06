@@ -12,7 +12,7 @@ import TransactionConfirmation from "./TransactionConfirmation";
 const PaymentDialog = ({
   open,
   onOpenChange,
-  orderId,
+  order,
   amount,
   upiId,
   merchantName,
@@ -22,17 +22,17 @@ const PaymentDialog = ({
   const qrValue = useMemo(() => {
     return `upi://pay?pa=${upiId}&pn=${encodeURIComponent(
       merchantName,
-    )}&am=${amount}&cu=INR&tn=${encodeURIComponent(`Order ${orderId}`)}`;
-  }, [upiId, merchantName, amount, orderId]);
+    )}&am=${amount}&cu=INR&tn=${encodeURIComponent(`Order ${order?.id}`)}`;
+  }, [upiId, merchantName, amount, order?.id]);
 
   const handleCancelPayment = async () => {
-    const response = await deleteOrder(orderId);
+    const response = await deleteOrder(order.orderId);
 
     if (response.success) {
       onOpenChange(false);
 
       toast.add({
-        type: "warning",
+        type: "success",
         title: "Payment Canceled!",
         description: "Your payment has been canceled successfully.",
       });
@@ -45,7 +45,7 @@ const PaymentDialog = ({
         <TransactionConfirmation
           open={openTransactionModel}
           onOpenChange={setOpenTransactionModel}
-          orderId={orderId}
+          order={order}
           onBack={onOpenChange}
         />
       }
@@ -73,7 +73,7 @@ const PaymentDialog = ({
             </DialogTitle>
 
             <div className="mt-3 inline-flex items-center bg-[#A1351B] px-4 py-2 text-sm font-semibold">
-              Order ID: {orderId}
+              Order Number: {order?.orderNumber}
             </div>
           </div>
 

@@ -68,7 +68,7 @@ const paymentStatusOptions: {
 ];
 
 export default function OrderEditModel({ orderDetails, open, onClose }: any) {
-    const router = useRouter();
+  const router = useRouter();
   const [orderStatus, setOrderStatus] = useState<OrderStatus>(
     orderDetails?.status || "pending",
   );
@@ -95,6 +95,13 @@ export default function OrderEditModel({ orderDetails, open, onClose }: any) {
           title: "Order updated successfully",
           type: "success",
           description: `Order #${orderDetails.orderNumber} has been updated.`,
+        });
+        await fetch("/api/sendPaymentVerificationMail", {
+          method: "POST",
+          body: JSON.stringify({ ...data, orderDetails }),
+          headers: {
+            "Content-Type": "application/json",
+          },
         });
         onClose(false); // Close the modal after successful update
         router.refresh(); // Refresh the page to reflect changes

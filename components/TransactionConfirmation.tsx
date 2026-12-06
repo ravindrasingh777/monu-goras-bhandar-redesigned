@@ -18,7 +18,7 @@ type FormData = z.infer<typeof transactionSchema>;
 export default function TransactionConfirmation({
   open,
   onOpenChange,
-  orderId,
+  order,
   onBack,
 }: any) {
   const router = useRouter();
@@ -65,47 +65,95 @@ export default function TransactionConfirmation({
   };
 
   const handleConfirm = async () => {
-    const data = {
-      orderId: orderId,
-      transactionId: transactionId,
-      paymentImage: screenshot,
-      nameOfSender: senderName,
-    };
-    const result = transactionSchema.safeParse(data);
+    try {
+      const data = {
+        orderId: order?.id,
+        transactionId,
+        paymentImage: screenshot,
+        nameOfSender: senderName,
+      };
 
-    if (!result.success) {
-      const fieldErrors = result.error.flatten().fieldErrors;
+      console.log("data",data)
 
-      setErrors({
-        transactionId: fieldErrors.transactionId?.[0],
-        nameOfSender: fieldErrors.nameOfSender?.[0],
-      });
+      // 1. Validate transaction details
+      const result = transactionSchema.safeParse(data);
 
-      return;
-    }
+      if (!result.success) {
+        const fieldErrors = result.error.flatten().fieldErrors;
 
-    setErrors({});
-    const response = await updateOrderDetails(data);
+        setErrors({
+          transactionId: fieldErrors.transactionId?.[0],
+          nameOfSender: fieldErrors.nameOfSender?.[0],
+        });
 
-    if (response.success) {
+        return;
+      }
+
+      setErrors({});
+
+      // 2. Submit payment details
+      const response = await updateOrderDetails(data);
+
+      if (!response.success) {
+        toast.add({
+          type: "error",
+          title: "Payment Submission Failed!",
+          description: response.message,
+        });
+
+        return;
+      }
+
+      // 3. Send order confirmation email
+      let emailSent = false;
+
+      try {
+        const orderReceivedResponse = await fetch(
+          "/api/sendOrderReceivedMail",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(order),
+          },
+        );
+
+        const emailResult = await orderReceivedResponse.json();
+
+        emailSent = orderReceivedResponse.ok && emailResult.flag === 1;
+      } catch (emailError) {
+        console.error("Order confirmation email error:", emailError);
+      }
+
+      // 4. Show notification
       toast.add({
         type: "success",
-        title: "Payment Submitted!",
-        description: response.message,
+        title: "Order Placed Successfully!",
+        description: emailSent
+          ? "Your order has been received. Your confirmation email has been sent. We'll notify you once your payment is verified."
+          : "Your order has been received successfully. However, we couldn't send the confirmation email. We'll notify you once your payment is verified.",
       });
 
-      onOpenChange(false);
+      // 5. Clear form and cart
       setTransactionId("");
       setScreenshot(null);
       setSenderName("");
-      onBack(false);
+      setErrors({});
+
       clearCart();
-      router.push(`/order-received/${orderId}`);
-    } else {
+      onBack(false);
+      onOpenChange(false);
+
+      // 6. Redirect
+      router.push(`/order-received/${order?.id}`);
+    } catch (error) {
+      console.error("Order confirmation error:", error);
+
       toast.add({
         type: "error",
-        title: "Payment Submission Failed!",
-        description: response.message,
+        title: "Something Went Wrong!",
+        description: "We couldn't complete your request. Please try again.",
       });
     }
   };
@@ -127,6 +175,8 @@ export default function TransactionConfirmation({
           rounded-xl
           border-none
           flex flex-col
+          [&>button>svg]:text-white
+  [&>button:hover>svg]:text-white
         "
       >
         {/* Header */}
@@ -136,7 +186,7 @@ export default function TransactionConfirmation({
           </DialogTitle>
 
           <div className="mt-3 inline-flex bg-[#A1351B] px-4 py-2 text-sm font-semibold">
-            Order ID: {orderId}
+            Order ID: {order?.id}
           </div>
         </div>
 
@@ -236,6 +286,7 @@ export default function TransactionConfirmation({
                   accept="image/*"
                   onChange={handleImageUpload}
                   className="
+                    h-14
                     max-w-[300px]
                     cursor-pointer
                     file:cursor-pointer
@@ -282,9 +333,10 @@ export default function TransactionConfirmation({
         <div className="flex items-center justify-between gap-3 px-5 sm:px-6 py-4 shrink-0 bg-white">
           <Button
             type="button"
-            variant="ghost"
+            variant="outline"
             onClick={handleBack}
-            className="text-base font-semibold px-1"
+            className="text-base 
+              px-6 sm:px-8 h-12 sm:h-[59px] font-semibold "
             disabled={loading}
           >
             Back
@@ -297,8 +349,7 @@ export default function TransactionConfirmation({
             className="
               h-12 sm:h-[59px]
               px-6 sm:px-8
-              bg-blue-600
-              hover:bg-blue-700
+              bg-[#A1351B]
               text-white
               text-base
               font-semibold

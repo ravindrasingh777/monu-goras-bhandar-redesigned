@@ -4,7 +4,7 @@ import { useCartStore } from "@/store/cart-store";
 import { toast } from "./ui/toast";
 import { Button } from "./ui/button";
 import { Info, ShoppingCartPlus } from "lucide-react";
-import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
+import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 
 export default function AddToCartButton({ product }: any) {
   const addToCart = useCartStore((state) => state.addToCart);
@@ -31,7 +31,7 @@ export default function AddToCartButton({ product }: any) {
   };
 
   return (
-    <div className="flex items-center justify-start gap-3">
+    <div className="w-full flex items-center justify-between gap-3">
       <Button
         disabled={
           product.is_active === false || product.remarks === "OUT OF STOCK"
@@ -41,7 +41,7 @@ export default function AddToCartButton({ product }: any) {
           handleAddToCart();
         }}
         type="button"
-        className={`mt-2 h-[50px] ${product.is_active === false || product.remarks === "OUT OF STOCK" ? "w-48" : "w-full"} rounded-full bg-[#a83218] text-base font-semibold tracking-wide text-white shadow-sm transition-all duration-200 hover:bg-[#902a15] ${
+        className={`mt-2 h-[50px] ${product.is_active === false || product.remarks === "OUT OF STOCK" ? "flex-1" : "w-full"} rounded-full bg-[#a83218] text-base font-semibold tracking-wide text-white shadow-sm transition-all duration-200 hover:bg-[#902a15] ${
           product.is_active === false || product.remarks === "OUT OF STOCK"
             ? "cursor-not-allowed opacity-50"
             : "hover:shadow-md active:scale-[0.98]"
@@ -53,8 +53,8 @@ export default function AddToCartButton({ product }: any) {
 
       {(product.is_active === false || product.remarks === "OUT OF STOCK") && (
         <div className="mt-2">
-          <Tooltip>
-            <TooltipTrigger
+          <Popover>
+            <PopoverTrigger
               render={
                 <button
                   type="button"
@@ -65,17 +65,19 @@ export default function AddToCartButton({ product }: any) {
                 </button>
               }
             />
-            <TooltipContent
+
+            <PopoverContent
               side="top"
-              className="max-w-[260px] rounded-xl px-3 py-2 text-center text-sm leading-relaxed"
+              className="max-w-[260px] font-display rounded-xl bg-[#A1351B] px-3 py-2 text-center text-sm leading-relaxed text-white"
             >
               <p>
                 This product is currently unavailable for purchase because
-                delivery takes time and during the delivery it will be expires.
-                if you really want to buy this product in jaipur then please contact us on WhatsApp or call us.
+                delivery takes time and it may expire during transit. If you
+                really want to buy this product in Jaipur, please contact us via
+                WhatsApp or call us.
               </p>
-            </TooltipContent>
-          </Tooltip>
+            </PopoverContent>
+          </Popover>
         </div>
       )}
     </div>

@@ -76,7 +76,7 @@ export const AddressCard = ({ title, address }: { title: string; address: any })
     <Card className="h-full shadow-none">
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-base">
-          <MapPin className="h-5 w-5 text-blue-600" />
+          <MapPin className="h-5 w-5 text-[#A1351B]" />
           {title}
         </CardTitle>
       </CardHeader>
@@ -156,7 +156,7 @@ export default function OrderReceived({ order }: Props) {
             <Card className="shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-lg">
-                  <ReceiptText className="h-5 w-5 text-blue-600" />
+                  <ReceiptText className="h-5 w-5 text-[#A1351B]" />
                   Order Information
                 </CardTitle>
               </CardHeader>
@@ -205,7 +205,7 @@ export default function OrderReceived({ order }: Props) {
             <Card className="shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-lg">
-                  <ShoppingBag className="h-5 w-5 text-blue-600" />
+                  <ShoppingBag className="h-5 w-5 text-[#A1351B]" />
                   Ordered Products ({order.items?.length || 0})
                 </CardTitle>
               </CardHeader>
@@ -270,7 +270,7 @@ export default function OrderReceived({ order }: Props) {
             <Card className="shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-lg">
-                  <CreditCard className="h-5 w-5 text-blue-600" />
+                  <CreditCard className="h-5 w-5 text-[#A1351B]" />
                   Payment Details
                 </CardTitle>
               </CardHeader>
@@ -332,7 +332,7 @@ export default function OrderReceived({ order }: Props) {
                       href={payment.paymentImage}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-blue-600 underline"
+                      className="text-sm text-[#A1351B] underline"
                     >
                       View payment screenshot
                     </a>
@@ -345,7 +345,7 @@ export default function OrderReceived({ order }: Props) {
             <Card className="shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-lg">
-                  <Truck className="h-5 w-5 text-blue-600" />
+                  <Truck className="h-5 w-5 text-[#A1351B]" />
                   Shipping Information
                 </CardTitle>
               </CardHeader>
@@ -403,7 +403,7 @@ export default function OrderReceived({ order }: Props) {
                       href={shipping.trackingUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-display"
+                      className="font-display inline-flex flex items-center"
                     >
                       Track Your Order
                       <ArrowRight className="ml-2 h-4 w-4" />
@@ -462,7 +462,7 @@ export default function OrderReceived({ order }: Props) {
 
                   <div className="flex justify-between items-center">
                     <span className="font-semibold">Total Amount</span>
-                    <span className="text-xl font-bold text-blue-600">
+                    <span className="text-xl font-bold text-[#A1351B]">
                       {formatCurrency(order.totalAmount)}
                     </span>
                   </div>
@@ -470,12 +470,12 @@ export default function OrderReceived({ order }: Props) {
                   <Separator />
 
                   <div className="rounded-lg bg-blue-50 p-4">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-blue-700">
+                    <div className="flex items-center gap-2 text-sm font-semibold text-[#A1351B]">
                       <Clock className="h-4 w-4" />
                       Order Status
                     </div>
 
-                    <p className="mt-2 text-sm text-blue-600">
+                    <p className="mt-2 text-sm text-[#A1351B]">
                       {isPaymentVerified
                         ? "Your payment has been verified. Your order will be processed soon."
                         : "Your order is received. Payment verification is pending."}

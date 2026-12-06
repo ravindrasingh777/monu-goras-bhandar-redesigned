@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { CircleHelp, LockKeyhole } from "lucide-react";
 import { useCartStore } from "@/store/cart-store";
-import { coupons } from "@/data/site";
+import { coupons, indianStates } from "@/data/site";
 import { toast } from "@/components/ui/toast";
 import PaymentDialog from "@/components/PaymentDialog";
 import { createOrder } from "@/helper/order/action";
@@ -40,12 +40,12 @@ export default function CheckoutPage() {
   const [errors, setErrors] = useState<any>({});
 
   const handleFieldChange = (field: string) => {
-  setErrors((prev: any) => {
-    const updatedErrors = { ...prev };
-    delete updatedErrors[field];
-    return updatedErrors;
-  });
-};
+    setErrors((prev: any) => {
+      const updatedErrors = { ...prev };
+      delete updatedErrors[field];
+      return updatedErrors;
+    });
+  };
 
   const cartSubtotal = cartItems.reduce(
     (total, item) => total + item.final_price * item.quantity,
@@ -249,7 +249,7 @@ export default function CheckoutPage() {
         <PaymentDialog
           open={openQrModal}
           onOpenChange={setOpenQrModal}
-          orderId={createdOrder?.id}
+          order={createdOrder}
           amount={createdOrder?.totalAmount}
           upiId="9887700428-2@ibl"
           merchantName="Monu Goras Bhandar"
@@ -341,7 +341,7 @@ export default function CheckoutPage() {
                 <div className="mb-3">
                   <input
                     name="address"
-                    placeholder="Address"
+                    placeholder="Full Address"
                     className={inputClass}
                     onChange={() => handleFieldChange("address")}
                   />
@@ -363,13 +363,19 @@ export default function CheckoutPage() {
                     )}
                   </div>
                   <div>
-                    <select onChange={() => handleFieldChange("state")} name="state" className={inputClass}>
+                    <select
+                      onChange={() => handleFieldChange("state")}
+                      name="state"
+                      className={inputClass}
+                    >
                       <option value="">State</option>
-                      <option>Rajasthan</option>
-                      <option>Maharashtra</option>
-                      <option>Delhi</option>
-                      <option>Gujarat</option>
+                      {indianStates.map((state, index) => (
+                        <option key={index} value={state}>
+                          {state}
+                        </option>
+                      ))}
                     </select>
+
                     {errors.state && (
                       <p className="text-red-500 text-xs">{errors.state}</p>
                     )}
@@ -381,9 +387,9 @@ export default function CheckoutPage() {
                       value={pincode}
                       inputMode="numeric"
                       onChange={(e) => {
-    setPincode(e.target.value.replace(/\D/g, ""));
-    handleFieldChange("pincode");
-  }}
+                        setPincode(e.target.value.replace(/\D/g, ""));
+                        handleFieldChange("pincode");
+                      }}
                       className={inputClass}
                     />
                     {errors.pincode && (
@@ -422,7 +428,9 @@ export default function CheckoutPage() {
                     </p>
                   ) : filteredShippingRates.length > 0 ? (
                     filteredShippingRates.map((item: any, index: any) => (
-                      <label
+                      <>
+                      <div className="p-2" key={index}>
+                        <label
                         key={`${item.courier_company_id}-${index}`}
                         className={`flex cursor-pointer items-center justify-between gap-4 rounded-lg border p-4 transition-colors ${
                           selectedShipping?.courier_company_id ===
@@ -487,6 +495,8 @@ export default function CheckoutPage() {
                           </p>
                         </div>
                       </label>
+                      </div>
+                      </>
                     ))
                   ) : (
                     <p className="p-5 text-sm text-red-500 ">
@@ -540,7 +550,9 @@ export default function CheckoutPage() {
                               name="billing_first_name"
                               placeholder="First name"
                               className={inputClass}
-                              onChange={() => handleFieldChange("billingDetails.firstName")}
+                              onChange={() =>
+                                handleFieldChange("billingDetails.firstName")
+                              }
                             />
                             {errors["billingDetails.firstName"] && (
                               <p className="text-red-500 text-xs">
@@ -557,9 +569,11 @@ export default function CheckoutPage() {
                         <div className="mb-3">
                           <input
                             name="billing_address"
-                            placeholder="Address"
+                            placeholder="Full Address"
                             className={inputClass}
-                            onChange={() => handleFieldChange("billingDetails.address")}
+                            onChange={() =>
+                              handleFieldChange("billingDetails.address")
+                            }
                           />
                           {errors["billingDetails.address"] && (
                             <p className="text-red-500 text-xs">
@@ -574,7 +588,9 @@ export default function CheckoutPage() {
                               name="billing_city"
                               placeholder="City"
                               className={inputClass}
-                              onChange={() => handleFieldChange("billingDetails.city")}
+                              onChange={() =>
+                                handleFieldChange("billingDetails.city")
+                              }
                             />
                             {errors["billingDetails.city"] && (
                               <p className="text-red-500 text-xs">
@@ -583,13 +599,21 @@ export default function CheckoutPage() {
                             )}
                           </div>
                           <div>
-                            <select onChange={() => handleFieldChange("billingDetails.state")} name="billing_state" className={inputClass}>
+                            <select
+                              onChange={() =>
+                                handleFieldChange("billingDetails.state")
+                              }
+                              name="billing_state"
+                              className={inputClass}
+                            >
                               <option value="">State</option>
-                              <option>Rajasthan</option>
-                              <option>Maharashtra</option>
-                              <option>Delhi</option>
-                              <option>Gujarat</option>
+                              {indianStates.map((state, index) => (
+                                <option key={index} value={state}>
+                                  {state}
+                                </option>
+                              ))}
                             </select>
+
                             {errors["billingDetails.state"] && (
                               <p className="text-red-500 text-xs">
                                 {errors["billingDetails.state"]}
@@ -605,7 +629,9 @@ export default function CheckoutPage() {
                             placeholder="Phone"
                             type="tel"
                             className={inputClass}
-                            onChange={() => handleFieldChange("billingDetails.phone")}
+                            onChange={() =>
+                              handleFieldChange("billingDetails.phone")
+                            }
                           />
                           {errors["billingDetails.phone"] && (
                             <p className="text-red-500 text-xs">

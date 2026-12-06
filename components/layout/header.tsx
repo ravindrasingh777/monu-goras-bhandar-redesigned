@@ -190,7 +190,7 @@ export default function Header() {
             <SheetTrigger>
               <Button
                 variant="ghost"
-                className="relative h-10 rounded-full px-3 transition-colors hover:bg-[#f6ead0] sm:px-5"
+                className="relative h-10 rounded-full px-3 transition-colors md:bg-[#A1351B] md:text-white sm:px-5"
               >
                 <ShoppingCartPlus className="h-5 w-5 shrink-0 " />
 
@@ -296,7 +296,7 @@ export default function Header() {
                               type="button"
                               aria-label={`Decrease quantity of ${item.title}`}
                               disabled={item.quantity <= 1}
-                              className="text-gray-600 transition-colors hover:text-[#A1351B] disabled:cursor-not-allowed disabled:opacity-40"
+                              className="text-gray-600 cursor-pointer transition-colors hover:text-[#A1351B] disabled:cursor-not-allowed disabled:opacity-40"
                               onClick={() =>
                                 updateQuantity(
                                   item.id,
@@ -314,7 +314,7 @@ export default function Header() {
                             <button
                               type="button"
                               aria-label={`Increase quantity of ${item.title}`}
-                              className="text-gray-600 transition-colors hover:text-[#A1351B]"
+                              className="text-gray-600 cursor-pointer transition-colors hover:text-[#A1351B]"
                               onClick={() =>
                                 updateQuantity(item.id, item.quantity + 1)
                               }
@@ -326,7 +326,7 @@ export default function Header() {
                           <button
                             type="button"
                             onClick={() => removeFromCart(item.id)}
-                            className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-red-500 transition-colors hover:text-red-700"
+                            className="ml-auto cursor-pointer inline-flex items-center gap-1 text-xs font-medium text-red-500 transition-colors hover:text-red-700"
                           >
                             <Trash2 size={14} />
                             Remove

@@ -11,12 +11,12 @@ export default function Footer() {
           <p className="flex items-center gap-2 font-display text-2xl font-semibold">
             <Milk /> {site.name}
           </p>
-          <p className="max-w-xs text-sm/6 opacity-80">
+          <p className="max-w-xs text-sm/6 opacity-80 font-display">
             Fresh cow milk and Goras dairy products, delivered daily in Jaipur and shipped across India.
           </p>
         </div>
 
-        <div className="space-y-4 text-sm">
+        <div className="space-y-4 text-sm font-display">
           <h2 className="font-display text-lg font-semibold">Contact</h2>
           <p className="flex gap-3 opacity-90">
             <MapPin className="mt-0.5 size-4 shrink-0" />
@@ -34,7 +34,7 @@ export default function Footer() {
           <h2 className="font-display text-lg font-semibold">Explore</h2>
           <nav className="flex flex-col gap-3">
             {navLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="hover:underline">
+              <Link key={link.href} href={link.href} className="hover:underline font-display">
                 {link.label}
               </Link>
             ))}
