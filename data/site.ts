@@ -153,6 +153,6 @@ export const coupons = [
   { code: "WELCOME10", amount: 10 },
   { code: "SAVE50", amount: 50 },
   { code: "FIRST100", amount: 100 },
-  { code: "DIWALI20", amount: 20 },
+  { code: "WELCOME20", amount: 20 },
   { code: "BIGSALE150", amount: 150 },
 ];
