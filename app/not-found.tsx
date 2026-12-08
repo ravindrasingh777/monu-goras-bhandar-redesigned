@@ -14,8 +14,8 @@ export default function NotFound() {
       </h2>
 
       <p className="mt-2 max-w-md text-muted-foreground">
-        Sorry, we couldn`&apos;`t find the page you`&apos;`re looking for.
-        It may have been moved or doesn`&apos;`t exist.
+        Sorry, we couldn&apos;t find the page you&apos;re looking for.
+        It may have been moved or doesn&apos;t exist.
       </p>
 
       <Button className="mt-6">
