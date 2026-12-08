@@ -109,6 +109,7 @@ export default function OrderReceived({ order }: Props) {
   const pathname = usePathname();
   const payment = order.payment;
   const shipping = order.shipping;
+  console.log("order-detailss",order)
 
   const isPaymentVerified =
     payment?.paymentVerified || payment?.paymentStatus === "paid";
@@ -330,11 +331,28 @@ export default function OrderReceived({ order }: Props) {
                     </p>
                     <a
                       href={payment.paymentImage}
+                      download={`payment-screenshot-${order?.orderNumber || "order"}.jpg`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-sm text-[#A1351B] underline"
                     >
                       View payment screenshot
+                    </a>
+                  </div>
+                )}
+                {payment?.shipping?.labelUrl && (
+                  <div className="space-y-2">
+                    <p className="text-sm text-muted-foreground">
+                      Payment Invoice
+                    </p>
+                    <a
+                      href={payment?.shipping?.labelUrl}
+                      download={`tax-invoice-${order?.orderNumber || "order"}.jpg`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-[#A1351B] underline"
+                    >
+                      View payment invoice
                     </a>
                   </div>
                 )}

@@ -31,7 +31,7 @@ import { useCartStore } from "@/store/cart-store";
 
 import Image from "next/image";
 import Link from "next/link";
-import logo from "../../app/favicon.ico";
+import logo from "../../public/favicon.ico";
 import { usePathname } from "next/navigation";
 import { FaWhatsapp } from "react-icons/fa6";
 
@@ -147,7 +147,7 @@ export default function Header() {
 
   // Cart subtotal
   const subtotal = items.reduce(
-    (total, item) => total + item.price * item.quantity,
+    (total, item) => total + item.final_price * item.quantity,
     0,
   );
 
